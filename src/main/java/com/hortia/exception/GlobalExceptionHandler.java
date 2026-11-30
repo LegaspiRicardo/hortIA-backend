@@ -9,6 +9,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -51,39 +53,33 @@ public class GlobalExceptionHandler {
                 .body(respuesta);
     }
 
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> manejarErroresValidacion(
+            MethodArgumentNotValidException ex) {
 
+        Map<String, Object> respuesta = new LinkedHashMap<>();
+        Map<String, String> errores = new LinkedHashMap<>();
+        List<String> erroresGenerales = new ArrayList<>();
 
-@ExceptionHandler(MethodArgumentNotValidException.class)
-public ResponseEntity<Map<String, Object>> manejarErroresValidacion(
-        MethodArgumentNotValidException ex) {
+        // Errores de campos individuales
+        for (FieldError error : ex.getBindingResult().getFieldErrors()) {
+            errores.put(error.getField(), error.getDefaultMessage());
+        }
 
-    Map<String, Object> respuesta = new LinkedHashMap<>();
-    Map<String, String> errores = new LinkedHashMap<>();
-    List<String> erroresGenerales = new ArrayList<>();
+        // Errores que pertenecen a toda la clase
+        for (ObjectError error : ex.getBindingResult().getGlobalErrors()) {
+            erroresGenerales.add(error.getDefaultMessage());
+        }
 
-    // Errores de campos individuales
-    for (FieldError error : ex.getBindingResult().getFieldErrors()) {
-        errores.put(error.getField(), error.getDefaultMessage());
-    }
-
-    // Errores que pertenecen a toda la clase
-    for (ObjectError error : ex.getBindingResult().getGlobalErrors()) {
-        erroresGenerales.add(error.getDefaultMessage());
-    }
-
-    respuesta.put("status", HttpStatus.BAD_REQUEST.value());
-    respuesta.put("error", "Error de validación");
-    respuesta.put("messages", errores);
-
-    if (!erroresGenerales.isEmpty()) {
+        respuesta.put("status", HttpStatus.BAD_REQUEST.value());
+        respuesta.put("error", "Error de validación");
+        respuesta.put("messages", "Uno o más campos contienen errores.");
         respuesta.put("globalErrors", erroresGenerales);
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(respuesta);
     }
-
-    return ResponseEntity
-            .status(HttpStatus.BAD_REQUEST)
-            .body(respuesta);
-}
-
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, Object>> manejarJsonMalFormado(
@@ -94,6 +90,23 @@ public ResponseEntity<Map<String, Object>> manejarErroresValidacion(
         respuesta.put("status", HttpStatus.BAD_REQUEST.value());
         respuesta.put("error", "JSON mal formado");
         respuesta.put("message", "El cuerpo de la petición contiene un JSON inválido o incompleto");
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(respuesta);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, Object>> manejarParametroIncorrecto(
+            MethodArgumentTypeMismatchException ex) {
+
+        Map<String, Object> respuesta = new LinkedHashMap<>();
+
+        respuesta.put("status", HttpStatus.BAD_REQUEST.value());
+        respuesta.put("error", "Parámetro incorrecto");
+        respuesta.put(
+                "message",
+                "El parámetro '" + ex.getName() + "' tiene un valor inválido.");
 
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)

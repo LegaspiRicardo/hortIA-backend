@@ -5,7 +5,6 @@ import com.hortia.entity.Planta;
 import com.hortia.exception.PlantaNoEncontradaException;
 import com.hortia.repository.PlantaRepository;
 import com.hortia.dto.PlantaRequest;
-import com.hortia.entity.Planta;
 
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
@@ -30,20 +29,26 @@ public class PlantaService {
     }
 
     public Planta obtenerPorId(Long id) {
-        return plantaRepository.findById(id)
-                .orElseThrow(() -> new PlantaNoEncontradaException("No se pudo encontrar la planta con el ID: " + id));
+        Planta planta = plantaRepository.findById(id).orElseThrow(()-> new PlantaNoEncontradaException(
+            "No se encontró la planta con ID: " + id
+        ));
+
+        if(!Boolean.TRUE.equals(planta.getActiva())){
+            throw new PlantaNoEncontradaException("La planta con ID " + "está inactiva :(");
+        }
+        return planta;
     }
 
     public List<Planta> obtenerPorCategoria(String categoria) {
-        return plantaRepository.findByCategoria(categoria);
+        return plantaRepository.findByCategoriaAndActivaTrue(categoria);
     }
 
     public List<Planta> buscarPorNombre(String nombre) {
-        return plantaRepository.findByNombreContainingIgnoreCase(nombre);
+        return plantaRepository.findByNombreContainingIgnoreCaseAndActivaTrue(nombre);
     }
 
     public List<Planta> obtenerPorCategoriaYDificultad(String categoria, String dificultad) {
-        return plantaRepository.findByCategoriaAndDificultad(categoria, dificultad);
+        return plantaRepository.findByCategoriaAndDificultadAndActivaTrue(categoria, dificultad);
     }
 
     public List<Planta> buscarConFiltros(
@@ -57,7 +62,7 @@ public class PlantaService {
     }
 
     public Page<Planta> obtenerTodasPaginadas(Pageable pageable) {
-        return plantaRepository.findAll(pageable);
+        return plantaRepository.findByActivaTrue(pageable);
     }
 
     public Page<Planta> buscarConFiltrosPaginados(
@@ -151,6 +156,21 @@ public class PlantaService {
         planta.setActiva(false);
         plantaRepository.save(planta);
     }
+
+
+    public Planta reactivar(Long id){
+        Planta planta = plantaRepository.findById(id).orElseThrow(()->new PlantaNoEncontradaException("No se encontró la planta con ID " + id));
+
+        if(Boolean.TRUE.equals(planta.getActiva())){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La planta con ID " + id + " ya está activa");
+        }
+
+        planta.setActiva(true);
+
+        return plantaRepository.save(planta);
+
+    }
+
 
 
 }

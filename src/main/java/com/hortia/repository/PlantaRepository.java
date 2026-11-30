@@ -11,17 +11,20 @@ import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 public interface PlantaRepository extends JpaRepository<Planta, Long> {
-    List<Planta> findByCategoria(String categoria);
+    List<Planta> findByCategoriaAndActivaTrue(String categoria);
 
     List<Planta> findByActivaTrue();
 
-    List<Planta> findByNombreContainingIgnoreCase(String nombre);
+    Page<Planta> findByActivaTrue(Pageable pageable);
 
-    List<Planta> findByCategoriaAndDificultad(String categoria, String dificultad);
+    List<Planta> findByNombreContainingIgnoreCaseAndActivaTrue(String nombre);
+
+    List<Planta> findByCategoriaAndDificultadAndActivaTrue(String categoria, String dificultad);
 
     @Query("""
                 SELECT p FROM Planta p
-                WHERE (:nombre IS NULL OR LOWER(p.nombre) LIKE LOWER(CONCAT('%', :nombre, '%')))
+                WHERE p.activa = true
+                AND (:nombre IS NULL OR LOWER(p.nombre) LIKE LOWER(CONCAT('%', :nombre, '%')))
                 AND (:categoria IS NULL OR p.categoria = :categoria)
                 AND (:dificultad IS NULL OR p.dificultad = :dificultad)
             """)
@@ -36,7 +39,8 @@ public interface PlantaRepository extends JpaRepository<Planta, Long> {
 
     @Query("""
                 SELECT p FROM Planta p
-                WHERE (:nombre IS NULL OR LOWER(p.nombre) LIKE LOWER(CONCAT('%', :nombre, '%')))
+                WHERE p.activa = true
+                AND (:nombre IS NULL OR LOWER(p.nombre) LIKE LOWER(CONCAT('%', :nombre, '%')))
                 AND (:categoria IS NULL OR p.categoria = :categoria)
                 AND (:dificultad IS NULL OR p.dificultad = :dificultad)
             """)

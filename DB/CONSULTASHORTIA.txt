@@ -1,0 +1,103 @@
+-- TRAE LOS CULTIVADOS POR X USUARIO (SECCIÓN CULTIVOS)
+SELECT
+    u.nombre AS usuario,
+    cp.nombre AS planta,
+    cu.nombre_personalizado,
+    cu.estado,
+    cu.ubicacion,
+    cu.fecha_siembra,
+    pu.foto_principal
+FROM cultivos AS cu
+INNER JOIN catalogo_plantas AS cp
+    ON cu.planta_id = cp.id
+INNER JOIN usuarios AS u
+    ON cu.usuario_id = u.id
+LEFT JOIN plantas_usuario AS pu
+    ON pu.usuario_id = cu.usuario_id
+   AND pu.planta_id = cu.planta_id
+WHERE u.id = 5;
+
+///////////////////////////////////////////////////////////////////
+
+////TRAE LA INFORMACION PARA CARTA DE CULTIVO ////
+///////////Consulta 1 Información básica///////////////
+SELECT id, usuario_id, nombre_personalizado, estado, ubicacion, 
+  fecha_siembra, fecha_estimada_cosecha, descripcion
+FROM cultivos WHERE id = 1;
+
+	///Consulta 2 Galería de fotos
+SELECT f.imagen 
+FROM cultivos cu 
+LEFT JOIN fotos_cultivo f ON cu.id = f.cultivo_id 
+WHERE cu.id = 1;
+
+	///Consulta 3 Historial Eventos
+SELECT id, titulo, descripcion, fecha_evento 
+FROM eventos_cultivo 
+WHERE cultivo_id = 1 
+ORDER BY fecha_evento DESC 
+LIMIT 10;
+
+//////////////////////////////////////////////////////////////////////
+//TRAE TODAS LAS PLANTAS DE LA ENCICLOPEDIA
+SELECT nombre, nombre_cientifico, dificultad, imagen
+FROM catalogo_plantas;
+
+
+////TRAE LAS PLANTAS SOLO DE X CATEGORÍA
+SELECT nombre, nombre_cientifico, dificultad, imagen
+FROM catalogo_plantas
+WHERE categoria LIKE '%Hojas%';
+
+
+
+
+////TRAE LOS USUARIOS Y SU TOTAL DE CULTIVOS DESCENDENTE
+SELECT
+    u.nombre AS usuario,
+COUNT(cu.id) AS total_cultivos
+FROM usuarios AS u
+	INNER JOIN cultivos AS cu
+        ON u.id = cu.usuario_id
+GROUP BY u.id, u.nombre
+ORDER BY total_cultivos DESC;
+
+
+
+
+//TRAE LOS ULTIMOS EVENTOS DE CULTIVO DE X USUARIO (ACT RECIENTE)
+SELECT 
+    u.nombre AS usuario, 
+    cp.nombre AS planta,
+    cu.nombre_personalizado AS cultivo,
+    ev.titulo,
+    ev.fecha_evento AS fecha
+FROM usuarios AS u 
+INNER JOIN cultivos AS cu 
+    ON u.id = cu.usuario_id 
+
+INNER JOIN catalogo_plantas AS cp
+    ON cu.planta_id = cp.id
+
+INNER JOIN eventos_cultivo AS ev 
+    ON cu.id = ev.cultivo_id 
+
+WHERE u.id = 1
+ORDER BY fecha DESC;
+
+
+
+
+//TRAE LAS 10 ULT. ACTIVIDADES RECIENTE DE X CULTIVO	
+SELECT 
+    titulo AS Evento,
+    descripcion AS Descripcion,
+    fecha_evento AS Fecha
+FROM eventos_cultivo
+WHERE cultivo_id = 1
+ORDER BY fecha_evento DESC
+LIMIT 10;
+    
+
+
+

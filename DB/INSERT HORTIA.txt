@@ -1,0 +1,351 @@
+USE huertia;
+
+-- =========================================================
+--  10 USUARIOS
+-- =========================================================
+INSERT INTO usuarios (id, nombre, correo, password, foto_perfil) VALUES
+(1, 'Carlos Mendoza', 'carlos@example.com', '$2a$10$hashdemo1', '/img/avatars/user1.jpg'),
+(2, 'María López', 'maria@example.com', '$2a$10$hashdemo2', '/img/avatars/user2.jpg'),
+(3, 'Alejandro Gómez', 'alejandro@example.com', '$2a$10$hashdemo3', '/img/avatars/user3.jpg'),
+(4, 'Sofia Ramírez', 'sofia@example.com', '$2a$10$hashdemo4', '/img/avatars/user4.jpg'),
+(5, 'Fernando Torres', 'fernando@example.com', '$2a$10$hashdemo5', '/img/avatars/user5.jpg'),
+(6, 'Lucía Fernández', 'lucia@example.com', '$2a$10$hashdemo6', '/img/avatars/user6.jpg'),
+(7, 'Diego Morales', 'diego@example.com', '$2a$10$hashdemo7', '/img/avatars/user7.jpg'),
+(8, 'Valeria Castillo', 'valeria@example.com', '$2a$10$hashdemo8', '/img/avatars/user8.jpg'),
+(9, 'Gabriel Ruiz', 'gabriel@example.com', '$2a$10$hashdemo9', '/img/avatars/user9.jpg'),
+(10, 'Elena Vargas', 'elena@example.com', '$2a$10$hashdemo10', '/img/avatars/user10.jpg');
+
+
+-- =========================================================
+--  10 PLANTAS EN CATÁLOGO
+-- =========================================================
+INSERT INTO catalogo_plantas (id, nombre, nombre_cientifico, categoria, descripcion, dificultad, imagen, dias_germinacion, dias_cosecha, temperatura_min, temperatura_max, riego_recomendado, luz_recomendada, tipo_suelo, litros, temporada) VALUES
+(1, 'Jitomate Saladette', 'Solanum lycopersicum', 'Hortalizas', 'Planta de fruto rojo rica en vitaminas.', 'media', '/img/plantas/jitomate.jpg', 7, 80, 18.00, 30.00, 'Frecuente sin encharcar', 'Sol directo', 'Rico en materia orgánica', '20L', 'Primavera'),
+(2, 'Albahaca', 'Ocimum basilicum', 'Aromáticas', 'Aromática ideal para ahuyentar plagas.', 'facil', '/img/plantas/albahaca.jpg', 5, 45, 15.00, 28.00, 'Moderado', 'Sol directo o semisombra', 'Suelo bien drenado', '5L', 'Primavera'),
+(3, 'Zanahoria', 'Daucus carota', 'Raíces', 'Hortaliza subterránea muy rica en betacarotenos.', 'facil', '/img/plantas/zanahoria.jpg', 12, 70, 10.00, 25.00, 'Humedad constante', 'Sol directo', 'Suelo suelto y arenoso', '10L', 'Otoño'),
+(4, 'Chile Serrano', 'Capsicum annuum', 'Hortalizas', 'Variedad picante de crecimiento compacto.', 'media', '/img/plantas/serrano.jpg', 10, 90, 20.00, 32.00, 'Moderado a frecuente', 'Sol directo', 'Suelo fértil y drenado', '15L', 'Primavera'),
+(5, 'Lechuga Romana', 'Lactuca sativa', 'Hojas', 'Crecimiento rápido, ideal para huertos urbanos.', 'facil', '/img/plantas/lechuga.jpg', 4, 40, 7.00, 24.00, 'Frecuente y ligero', 'Semisombra', 'Suelo ligero y rico', '5L', 'Todo el año'),
+(6, 'Fresa', 'Fragaria x ananassa', 'Frutales', 'Fruta dulce rastrera para macetas colgantes.', 'media', '/img/plantas/fresa.jpg', 14, 60, 10.00, 25.00, 'Frecuente', 'Sol directo', 'Ligeramente ácido', '7L', 'Primavera'),
+(7, 'Espinaca', 'Spinacia oleracea', 'Hojas', 'Excelente fuente de hierro y de ciclo corto.', 'facil', '/img/plantas/espinaca.jpg', 6, 45, 5.00, 22.00, 'Moderado', 'Semisombra', 'Suelo rico en nitrógeno', '5L', 'Otoño'),
+(8, 'Menta', 'Mentha spicata', 'Aromáticas', 'Crecimiento rápido y muy aromática.', 'facil', '/img/plantas/menta.jpg', 7, 30, 12.00, 26.00, 'Abundante', 'Semisombra', 'Húmedo y drenado', '8L', 'Primavera'),
+(9, 'Calabacita', 'Cucurbita pepo', 'Hortalizas', 'Planta de gran tamaño con frutos abundantes.', 'media', '/img/plantas/calabacita.jpg', 8, 55, 18.00, 32.00, 'Abundante', 'Sol directo', 'Suelo profundo y abonado', '30L', 'Primavera'),
+(10, 'Romero', 'Salvia rosmarinus', 'Aromáticas', 'Arbusto resistente de bajo mantenimiento.', 'dificil', '/img/plantas/romero.jpg', 21, 180, 10.00, 35.00, 'Escaso', 'Sol directo', 'Arenoso y seco', '10L', 'Todo el año'),
+(11, 'Pepino', 'Cucumis sativus', 'Hortalizas', 'Planta trepadora que produce frutos frescos y crujientes.', 'facil', '/img/plantas/pepino.jpg', 7, 60, 18.00, 30.00, 'Frecuente sin encharcar', 'Sol directo', 'Suelo fértil y húmedo', '15L', 'Primavera'),
+(12, 'Cilantro', 'Coriandrum sativum', 'Aromáticas', 'Hierba aromática utilizada ampliamente en la cocina.', 'facil', '/img/plantas/cilantro.jpg', 7, 40, 10.00, 25.00, 'Moderado', 'Sol directo o semisombra', 'Suelo ligero y drenado', '5L', 'Otoño'),
+(13, 'Cebolla', 'Allium cepa', 'Bulbos', 'Hortaliza de bulbo utilizada como ingrediente básico en la cocina.', 'media', '/img/plantas/cebolla.jpg', 10, 120, 10.00, 25.00, 'Moderado', 'Sol directo', 'Suelo suelto y fértil', '10L', 'Otoño'),
+(14, 'Rábano', 'Raphanus sativus', 'Raíces', 'Hortaliza de crecimiento rápido con raíz comestible y crujiente.', 'facil', '/img/plantas/rabano.jpg', 4, 30, 8.00, 24.00, 'Frecuente y ligero', 'Sol directo', 'Suelo suelto y arenoso', '5L', 'Otoño'),
+(15, 'Brócoli', 'Brassica oleracea var. italica', 'Hortalizas', 'Planta de clima fresco que produce cabezas verdes comestibles.', 'media', '/img/plantas/brocoli.jpg', 7, 90, 10.00, 24.00, 'Frecuente', 'Sol directo', 'Suelo rico en materia orgánica', '20L', 'Otoño'),
+(16, 'Coliflor', 'Brassica oleracea var. botrytis', 'Hortalizas', 'Produce una cabeza compacta de color blanco comestible.', 'dificil', '/img/plantas/coliflor.jpg', 8, 100, 10.00, 24.00, 'Frecuente y constante', 'Sol directo', 'Suelo fértil y húmedo', '20L', 'Otoño'),
+(17, 'Acelga', 'Beta vulgaris var. cicla', 'Hojas', 'Planta de hojas grandes que permite cosechas repetidas.', 'facil', '/img/plantas/acelga.jpg', 8, 55, 10.00, 28.00, 'Moderado', 'Sol directo o semisombra', 'Suelo rico en nutrientes', '10L', 'Todo el año'),
+(18, 'Col Rizada', 'Brassica oleracea var. sabellica', 'Hojas', 'Hortaliza de hojas rizadas rica en vitaminas y minerales.', 'facil', '/img/plantas/col_rizada.jpg', 7, 60, 8.00, 25.00, 'Moderado', 'Sol directo', 'Suelo fértil y drenado', '15L', 'Otoño'),
+(19, 'Berenjena', 'Solanum melongena', 'Hortalizas', 'Planta de fruto morado que necesita temperaturas cálidas.', 'media', '/img/plantas/berenjena.jpg', 10, 100, 20.00, 32.00, 'Frecuente sin encharcar', 'Sol directo', 'Suelo profundo y fértil', '20L', 'Primavera'),
+(20, 'Pimiento Morrón', 'Capsicum annuum', 'Hortalizas', 'Produce frutos carnosos de diferentes colores y sabores.', 'media', '/img/plantas/pimiento.jpg', 10, 90, 18.00, 30.00, 'Moderado a frecuente', 'Sol directo', 'Suelo rico en materia orgánica', '15L', 'Primavera'),
+(21, 'Ajo', 'Allium sativum', 'Bulbos', 'Bulbo aromático utilizado como condimento y alimento.', 'facil', '/img/plantas/ajo.jpg', 14, 150, 8.00, 25.00, 'Moderado y reducir al madurar', 'Sol directo', 'Suelo suelto y drenado', '8L', 'Otoño'),
+(22, 'Betabel', 'Beta vulgaris', 'Raíces', 'Raíz comestible de color rojizo rica en nutrientes.', 'facil', '/img/plantas/betabel.jpg', 8, 65, 10.00, 26.00, 'Humedad constante', 'Sol directo', 'Suelo profundo y suelto', '10L', 'Otoño'),
+(23, 'Papa', 'Solanum tuberosum', 'Tubérculos', 'Planta que desarrolla tubérculos comestibles bajo tierra.', 'media', '/img/plantas/papa.jpg', 15, 110, 10.00, 25.00, 'Moderado', 'Sol directo', 'Suelo suelto y profundo', '20L', 'Otoño'),
+(24, 'Camote', 'Ipomoea batatas', 'Tubérculos', 'Planta rastrera que produce raíces dulces y nutritivas.', 'media', '/img/plantas/camote.jpg', 10, 120, 20.00, 32.00, 'Moderado', 'Sol directo', 'Suelo arenoso y fértil', '20L', 'Primavera'),
+(25, 'Perejil', 'Petroselinum crispum', 'Aromáticas', 'Hierba aromática de hojas verdes utilizada como condimento.', 'media', '/img/plantas/perejil.jpg', 21, 70, 10.00, 25.00, 'Moderado', 'Sol directo o semisombra', 'Suelo húmedo y drenado', '5L', 'Otoño'),
+(26, 'Tomillo', 'Thymus vulgaris', 'Aromáticas', 'Planta aromática resistente que tolera periodos cortos de sequía.', 'facil', '/img/plantas/tomillo.jpg', 14, 90, 10.00, 28.00, 'Escaso a moderado', 'Sol directo', 'Suelo arenoso y drenado', '5L', 'Primavera'),
+(27, 'Orégano', 'Origanum vulgare', 'Aromáticas', 'Hierba perenne utilizada para condimentar diversos alimentos.', 'facil', '/img/plantas/oregano.jpg', 10, 90, 12.00, 28.00, 'Moderado y espaciado', 'Sol directo', 'Suelo ligero y drenado', '5L', 'Primavera'),
+(28, 'Lavanda', 'Lavandula angustifolia', 'Aromáticas', 'Planta aromática ornamental con flores de agradable fragancia.', 'media', '/img/plantas/lavanda.jpg', 21, 120, 10.00, 28.00, 'Escaso', 'Sol directo', 'Suelo arenoso y alcalino', '10L', 'Primavera'),
+(29, 'Manzanilla', 'Matricaria chamomilla', 'Medicinales', 'Planta de pequeñas flores blancas utilizada en infusiones.', 'facil', '/img/plantas/manzanilla.jpg', 7, 60, 10.00, 25.00, 'Moderado', 'Sol directo', 'Suelo ligero y drenado', '5L', 'Otoño'),
+(30, 'Caléndula', 'Calendula officinalis', 'Ornamentales', 'Planta de flores amarillas y naranjas que atrae polinizadores.', 'facil', '/img/plantas/calendula.jpg', 7, 60, 10.00, 25.00, 'Moderado', 'Sol directo', 'Suelo fértil y drenado', '5L', 'Otoño'),
+(31, 'Girasol', 'Helianthus annuus', 'Ornamentales', 'Planta de gran tamaño con flores llamativas que siguen la luz solar.', 'facil', '/img/plantas/girasol.jpg', 7, 90, 18.00, 32.00, 'Frecuente durante crecimiento', 'Sol directo', 'Suelo profundo y fértil', '20L', 'Primavera'),
+(32, 'Rosa', 'Rosa hybrida', 'Ornamentales', 'Arbusto ornamental conocido por sus flores de diversos colores.', 'media', '/img/plantas/rosa.jpg', 30, 180, 12.00, 28.00, 'Moderado y regular', 'Sol directo', 'Suelo fértil y bien drenado', '20L', 'Primavera'),
+(33, 'Nopal', 'Opuntia ficus-indica', 'Suculentas', 'Cactácea comestible resistente a condiciones de poca agua.', 'facil', '/img/plantas/nopal.jpg', 20, 180, 15.00, 35.00, 'Escaso', 'Sol directo', 'Suelo arenoso y muy drenado', '15L', 'Primavera'),
+(34, 'Sábila', 'Aloe vera', 'Medicinales', 'Planta suculenta de hojas carnosas que almacena agua.', 'facil', '/img/plantas/sabila.jpg', 21, 365, 15.00, 35.00, 'Escaso', 'Sol directo o semisombra', 'Suelo arenoso y drenado', '8L', 'Todo el año'),
+(35, 'Papaya', 'Carica papaya', 'Frutales', 'Árbol tropical de crecimiento rápido que produce frutos dulces.', 'media', '/img/plantas/papaya.jpg', 14, 240, 20.00, 35.00, 'Frecuente sin encharcar', 'Sol directo', 'Suelo profundo y fértil', '40L', 'Primavera'),
+(36, 'Limón', 'Citrus limon', 'Frutales', 'Árbol frutal cítrico que puede cultivarse en macetas grandes.', 'media', '/img/plantas/limon.jpg', 21, 730, 15.00, 32.00, 'Moderado y regular', 'Sol directo', 'Suelo ligeramente ácido y drenado', '50L', 'Primavera'),
+(37, 'Mandarina', 'Citrus reticulata', 'Frutales', 'Árbol cítrico que produce frutos pequeños y dulces.', 'media', '/img/plantas/mandarina.jpg', 21, 730, 15.00, 30.00, 'Moderado', 'Sol directo', 'Suelo fértil y drenado', '50L', 'Primavera'),
+(38, 'Frambuesa', 'Rubus idaeus', 'Frutales', 'Arbusto que produce pequeñas frutas rojas de sabor dulce y ácido.', 'dificil', '/img/plantas/frambuesa.jpg', 30, 180, 12.00, 25.00, 'Frecuente', 'Sol directo o semisombra', 'Suelo rico en materia orgánica', '20L', 'Otoño'),
+(39, 'Melón', 'Cucumis melo', 'Frutales', 'Planta rastrera que produce frutos dulces y aromáticos.', 'media', '/img/plantas/melon.jpg', 7, 90, 20.00, 32.00, 'Frecuente durante fructificación', 'Sol directo', 'Suelo arenoso y fértil', '25L', 'Primavera'),
+(40, 'Sandía', 'Citrullus lanatus', 'Frutales', 'Planta rastrera que produce frutos grandes con pulpa jugosa.', 'media', '/img/plantas/sandia.jpg', 7, 90, 22.00, 35.00, 'Frecuente sin encharcar', 'Sol directo', 'Suelo arenoso y profundo', '30L', 'Primavera');
+
+
+-- =========================================================
+--  10 FERTILIZANTES EN CATÁLOGO
+-- =========================================================
+INSERT INTO catalogo_fertilizantes (id, nombre, tipo, descripcion) VALUES
+(1, 'Humus de Lombriz', 'Orgánico', 'Abona de forma natural y aporta microorganismos benéficos.'),
+(2, 'Compost Casero', 'Orgánico', 'Materia orgánica descompuesta rica en nutrientes variados.'),
+(3, 'Fertilizante NPK 10-10-10', 'Mineral', 'Equilibrio de nitrógeno, fósforo y potasio para desarrollo general.'),
+(4, 'Té de Plátano', 'Casero', 'Rico en potasio, ideal para etapas de floración y fructificación.'),
+(5, 'Extracto de Algas Marinas', 'Orgánico', 'Bioestimulante que mejora el desarrollo de las raíces.'),
+(6, 'Harina de Huesos', 'Orgánico', 'Fuente natural de fósforo y calcio de lenta liberación.'),
+(7, 'Sulfato de Magnesio (Sal de Epsom)', 'Mineral', 'Corrige deficiencias de magnesio y favorece la fotosíntesis.'),
+(8, 'Lixiviado de Lombriz', 'Líquido Orgánico', 'Fertilizante líquido concentrado para aplicación foliar o riego.'),
+(9, 'Abono de Gallinaza', 'Orgánico', 'Alto contenido en nitrógeno para fases de crecimiento vegetativo.'),
+(10, 'Fertilizante Quelato de Hierro', 'Mineral', 'Solución para combatir la clorosis férrica (hojas amarillas).');
+
+
+-- =========================================================
+--  41 REGISTROS EN PLANTAS_USUARIO
+-- =========================================================
+INSERT INTO plantas_usuario (id, usuario_id, planta_id, foto_principal) VALUES
+(1, 1, 1, '/uploads/u1_jitomate.jpg'),
+(2, 1, 2, '/uploads/u1_albahaca.jpg'),
+(3, 1, 4, '/uploads/u1_serrano.jpg'),
+(4, 2, 3, '/uploads/u2_zanahoria.jpg'),
+(5, 2, 5, '/uploads/u2_lechuga.jpg'),
+(6, 3, 1, '/uploads/u3_jitomate.jpg'),
+(7, 3, 6, '/uploads/u3_fresa.jpg'),
+(8, 4, 2, '/uploads/u4_albahaca.jpg'),
+(9, 4, 7, '/uploads/u4_espinaca.jpg'),
+(10, 5, 8, '/uploads/u5_menta.jpg'),
+(11, 5, 9, '/uploads/u5_calabacita.jpg'),
+(12, 6, 10, '/uploads/u6_romero.jpg'),
+(13, 6, 4, '/uploads/u6_serrano.jpg'),
+(14, 7, 5, '/uploads/u7_lechuga.jpg'),
+(15, 7, 6, '/uploads/u7_fresa.jpg'),
+(16, 8, 1, '/uploads/u8_jitomate.jpg'),
+(17, 8, 8, '/uploads/u8_menta.jpg'),
+(18, 9, 3, '/uploads/u9_zanahoria.jpg'),
+(19, 9, 9, '/uploads/u9_calabacita.jpg'),
+(20, 10, 2, '/uploads/u10_albahaca.jpg'),
+(21, 10, 7, '/uploads/u10_espinaca.jpg'),
+(22, 1, 3, '/uploads/u1_zanahoria.jpg'),
+(23, 1, 10, '/uploads/u1_romero.jpg'),
+(24, 2, 1, '/uploads/u2_jitomate.jpg'),
+(25, 2, 8, '/uploads/u2_hierbabuena.jpg'),
+(26, 3, 4, '/uploads/u3_habanero.jpg'),
+(27, 3, 5, '/uploads/u3_lechuga.jpg'),
+(28, 4, 9, '/uploads/u4_calabacin.jpg'),
+(29, 4, 6, '/uploads/u4_fresa.jpg'),
+(30, 5, 2, '/uploads/u5_albahaca.jpg'),
+(31, 5, 7, '/uploads/u5_espinaca.jpg'),
+(32, 6, 3, '/uploads/u6_zanahoria.jpg'),
+(33, 6, 1, '/uploads/u6_jitomate.jpg'),
+(34, 7, 10, '/uploads/u7_romero.jpg'),
+(35, 7, 4, '/uploads/u7_jalapeno.jpg'),
+(36, 8, 5, '/uploads/u8_lechuga.jpg'),
+(37, 8, 9, '/uploads/u8_calabaza.jpg'),
+(38, 9, 8, '/uploads/u9_menta.jpg'),
+(39, 9, 6, '/uploads/u9_fresa.jpg'),
+(40, 10, 1, '/uploads/u10_jitomate.jpg'),
+(41, 10, 3, '/uploads/u10_zanahoria.jpg');
+
+
+-- =========================================================
+-- 41 CULTIVOS
+-- =========================================================
+INSERT INTO cultivos (id, usuario_id, planta_id, nombre_personalizado, fecha_siembra, fecha_estimada_cosecha, estado, ubicacion, descripcion) VALUES
+(1, 1, 1, 'Jitomate Maceta Patio', '2026-01-10', '2026-04-01', 'fructificacion', 'Patio Trasero', 'Maceta geotextil 20L'),
+(2, 1, 2, 'Albahaca Ventana', '2026-02-01', '2026-03-20', 'crecimiento', 'Cocina', 'En ventana soleada'),
+(3, 1, 4, 'Serrano Bravo', '2026-01-15', '2026-04-15', 'floracion', 'Patio Trasero', 'Planta en contenedor plástico'),
+(4, 2, 3, 'Zanahorias Huerto', '2026-02-10', '2026-04-20', 'crecimiento', 'Jardín Principal', 'Cama elevada de madera'),
+(5, 2, 5, 'Lechuguitas Frescas', '2026-02-15', '2026-03-25', 'crecimiento', 'Jardín Principal', 'Siembra en hileras'),
+(6, 3, 1, 'Cherry/Saladette Mix', '2026-01-05', '2026-03-25', 'cosecha', 'Invernadero Casero', 'Sistema de tutorado activo'),
+(7, 3, 6, 'Fresas Colgantes', '2026-01-20', '2026-03-20', 'fructificacion', 'Terraza', 'Maceta suspendida'),
+(8, 4, 2, 'Albahaca Gourmet', '2026-02-18', '2026-04-05', 'sembrado', 'Balcón', 'Semillas en semillero'),
+(9, 4, 7, 'Espinacas de Invierno', '2026-01-25', '2026-03-10', 'cosecha', 'Balcón', 'Cosecha de hojas sueltas'),
+(10, 5, 8, 'Menta Té', '2026-02-05', '2026-03-10', 'crecimiento', 'Patio Interior', 'Crecimiento desbordado'),
+(11, 5, 9, 'Calabaza Gigante', '2026-01-12', '2026-03-15', 'fructificacion', 'Huerto Suelo', 'Abonado con gallinaza'),
+(12, 6, 10, 'Romero Aromático', '2026-01-01', '2026-07-01', 'crecimiento', 'Entrada Principal', 'Planta leñosa en macetón'),
+(13, 6, 4, 'Chiles para Salsa', '2026-02-08', '2026-05-10', 'sembrado', 'Azotea', 'Primeros brotes'),
+(14, 7, 5, 'Lechugas Hidropónicas', '2026-02-12', '2026-03-22', 'crecimiento', 'Caja Hydro', 'Sistema NFT casero'),
+(15, 7, 6, 'Fresa Silvestre', '2026-01-30', '2026-03-30', 'floracion', 'Terraza', 'Flores blancas visibles'),
+(16, 8, 1, 'Tomatillo Rojo', '2026-02-02', '2026-04-22', 'crecimiento', 'Patio', 'Requiere poda de chupones'),
+(17, 8, 8, 'Menta para Mojitos', '2026-02-14', '2026-03-20', 'crecimiento', 'Cocina', 'Esqueje enraizado'),
+(18, 9, 3, 'Zanahoria Baby', '2026-01-28', '2026-04-05', 'crecimiento', 'Huerto Urbano', 'Aclareo reciente'),
+(19, 9, 9, 'Calabacín Verde', '2026-02-04', '2026-04-01', 'floracion', 'Huerto Suelo', 'Flores macho visibles'),
+(20, 10, 2, 'Albahaca Italiana', '2026-02-20', '2026-04-10', 'sembrado', 'Ventana', 'Recién germinando'),
+(21, 10, 7, 'Espinaca Baby', '2026-02-10', '2026-03-25', 'crecimiento', 'Azotea', 'Hojas jóvenes'),
+(22, 1, 3, 'Zanahorias de Otoño', '2026-02-01', '2026-04-15', 'crecimiento', 'Patio Trasero', 'Cama profunda con sustrato ligero'),
+(23, 1, 10, 'Romero para Carne', '2026-01-18', '2026-08-01', 'crecimiento', 'Cocina', 'Maceta de barro con buen drenaje'),
+(24, 2, 1, 'Jitomate Bola', '2026-02-05', '2026-05-01', 'floracion', 'Jardín Principal', 'Tutorado con estacas de bambú'),
+(25, 2, 8, 'Hierbabuena Fresca', '2026-02-12', '2026-03-25', 'crecimiento', 'Balcón', 'Control de riego constante'),
+(26, 3, 4, 'Habanero Naranja', '2026-01-10', '2026-04-20', 'fructificacion', 'Invernadero Casero', 'Frutos verdes desarrollándose'),
+(27, 3, 5, 'Lechuga Sangre de Toro', '2026-02-18', '2026-03-30', 'crecimiento', 'Invernadero Casero', 'Variedad de hoja roja'),
+(28, 4, 9, 'Calabacín Amarillo', '2026-02-02', '2026-04-10', 'floracion', 'Huerto Suelo', 'Aplicación de humus de lombriz'),
+(29, 4, 6, 'Fresas Reblooming', '2026-01-15', '2026-03-15', 'cosecha', 'Balcón', 'Primeros frutos maduros recolectados'),
+(30, 5, 2, 'Albahaca Morada', '2026-02-22', '2026-04-12', 'sembrado', 'Patio Interior', 'Sustrato enriquecido con perlita'),
+(31, 5, 7, 'Espinaca Gigante', '2026-01-22', '2026-03-08', 'cosecha', 'Huerto Suelo', 'Cosecha continua por hojas exteriores'),
+(32, 6, 3, 'Zanahoria Amarilla', '2026-02-11', '2026-04-25', 'crecimiento', 'Azotea', 'Siembra directa en maceta profunda'),
+(33, 6, 1, 'Tomate Cherry Negro', '2026-01-28', '2026-04-18', 'fructificacion', 'Azotea', 'Racimos de frutos formándose'),
+(34, 7, 10, 'Romero Prostratus', '2026-01-08', '2026-06-15', 'crecimiento', 'Terraza', 'Variedad rastrera en jardinera'),
+(35, 7, 4, 'Jalapeño Dulce', '2026-02-14', '2026-05-15', 'sembrado', 'Caja Hydro', 'Germinación en lana de roca'),
+(36, 8, 5, 'Oreja de Roble', '2026-02-08', '2026-03-20', 'crecimiento', 'Patio', 'Cultivo en bandeja multiálveo'),
+(37, 8, 9, 'Calabaza Italiana', '2026-01-19', '2026-03-28', 'fructificacion', 'Patio', 'Flores polinizadas manualmente'),
+(38, 9, 8, 'Menta Piperita', '2026-02-16', '2026-03-28', 'crecimiento', 'Huerto Urbano', 'Maceta aislada para evitar invasión'),
+(39, 9, 6, 'Fresa Albion', '2026-01-25', '2026-03-22', 'floracion', 'Huerto Urbano', 'Protegida con malla antipájaros'),
+(40, 10, 1, 'Jitomate Saladette', '2026-02-03', '2026-04-28', 'crecimiento', 'Ventana', 'Poda de brotes axilares'),
+(41, 10, 3, 'Zanahoria Naranja Extra', '2026-02-15', '2026-03-30', 'sembrado', 'Azotea', 'Riego por microaspersión');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- =========================================================
+-- 50 REGISTROS EN EVENTOS DE CULTIVO
+-- (Tipos: 1: WATERING, 2: PEST, 3: FERTILIZATION, 4: PHOTO, 5: GROWING, 6: HARVEST, 7: NOTE)
+-- =========================================================
+INSERT INTO eventos_cultivo (id, cultivo_id, tipo_evento_id, titulo, descripcion, fecha_evento) VALUES
+(1, 1, 1, 'Riego matutino', 'Riego profundo con 2 litros de agua.', '2026-02-01 08:00:00'),
+(2, 1, 3, 'Abonado con humus', 'Se agregaron 200g de humus en la superficie.', '2026-02-05 17:00:00'),
+(3, 1, 2, 'Detección de Pulgón', 'Varias hojas presentaron pequeños pulgones.', '2026-02-10 11:30:00'),
+(4, 1, 5, 'Primeros frutos', 'Se observan 3 jitomates verdes pequeños.', '2026-02-18 10:00:00'),
+(5, 2, 1, 'Riego ligero', 'Riego con atomizador para no dañar brotes.', '2026-02-08 09:00:00'),
+(6, 2, 5, 'Poda de puntas', 'Se despuntó para favorecer ramificación.', '2026-02-22 16:00:00'),
+(7, 3, 2, 'Presencia de Mosquita Blanca', 'Insectos voladores al mover la planta.', '2026-02-12 14:20:00'),
+(8, 3, 3, 'Té de Plátano', 'Aplicación de abono rico en potasio.', '2026-02-15 18:00:00'),
+(9, 4, 1, 'Riego de humectación', 'Manteniendo el sustrato húmedo.', '2026-02-16 08:30:00'),
+(10, 5, 6, 'Primera Cosecha Foliar', 'Se cortaron las hojas exteriores para ensalada.', '2026-02-24 13:00:00'),
+(11, 6, 6, 'Cosecha de Jitomates', 'Recolección de 450g de frutos maduros.', '2026-02-25 10:30:00'),
+(12, 7, 3, 'Algas Marinas', 'Riego foliar con extracto de algas.', '2026-02-11 09:15:00'),
+(13, 9, 6, 'Cosecha de Espinacas', 'Cosecha parcial de 200g.', '2026-02-21 11:00:00'),
+(14, 11, 2, 'Orugas en hojas', 'Hojas mordidas por larvas verdes.', '2026-02-14 16:45:00'),
+(15, 11, 3, 'Aplicación de Gallinaza', 'Incorporación de gallinaza alrededor del tallo.', '2026-02-17 17:30:00'),
+(16, 12, 7, 'Nota de revisión', 'Sin signos de plaga, tallo fuerte.', '2026-02-20 12:00:00'),
+(17, 14, 1, 'Cambio de solución nutritiva', 'Mantenimiento del tanque hidropónico.', '2026-02-23 09:00:00'),
+(18, 15, 5, 'Floración abierta', 'Varias flores listas para polinizar.', '2026-02-19 15:10:00'),
+(19, 18, 5, 'Aclareo de brotes', 'Se removieron plántulas débiles sobrantes.', '2026-02-13 10:00:00'),
+(20, 19, 2, 'Manchas de Araña Roja', 'Puntos amarillos y finas redes en hojas.', '2026-02-22 11:40:00'),
+(21, 20, 1, 'Primer riego tras siembra', 'Humedecimiento leve con aspersor fino.', '2026-02-21 09:00:00'),
+(22, 21, 7, 'Revisión de germinación', 'Brotes con cotiledones desplegados.', '2026-02-18 11:15:00'),
+(23, 22, 3, 'Aplicación de compost', 'Capa de 2cm de compost maduro.', '2026-02-10 17:00:00'),
+(24, 23, 7, 'Poda de formación', 'Corte de ramillas secundarias secas.', '2026-02-05 16:30:00'),
+(25, 24, 5, 'Colocación de tutor', 'Instalación de varas de bambú para guía.', '2026-02-15 10:00:00'),
+(26, 25, 1, 'Riego constante', 'Manteniendo la humedad en ambiente seco.', '2026-02-20 08:30:00'),
+(27, 26, 5, 'Primeros amarres', 'Aparición de pequeñas bayas de habanero.', '2026-02-18 12:45:00'),
+(28, 27, 1, 'Riego por inmersión', 'Riego ligero para lechuga en bandeja.', '2026-02-23 07:45:00'),
+(29, 28, 3, 'Abonado orgánico', 'Nutrición con té de lixiviado de lombriz.', '2026-02-14 18:00:00'),
+(30, 29, 6, 'Cosecha de fresas', 'Recolección de 6 frutos en su punto de madurez.', '2026-02-26 10:00:00'),
+(31, 30, 1, 'Riego superficial', 'Manteniendo húmedo el semillero.', '2026-02-24 09:30:00'),
+(32, 31, 6, 'Cosecha de hojas grandes', 'Corte de hojas bajeras de espinaca.', '2026-02-22 13:20:00'),
+(33, 32, 7, 'Control de densidad', 'Aclareo de zanahorias dejando 5cm entre brotes.', '2026-02-19 11:00:00'),
+(34, 33, 5, 'Aparición de racimos', 'Se observan 4 racimos florales abiertos.', '2026-02-15 14:00:00'),
+(35, 34, 7, 'Limpieza de maleza', 'Deshierbe alrededor del macetón de romero.', '2026-02-12 16:15:00'),
+(36, 35, 1, 'Control de pH hidro', 'Ajuste del agua a pH 6.0 en contenedor.', '2026-02-20 08:00:00'),
+(37, 36, 7, 'Trasplante exitoso', 'Paso de plántulas a contenedor definitivo.', '2026-02-17 17:00:00'),
+(38, 37, 5, 'Polinización manual', 'Transferencia de polen entre flores con pincel.', '2026-02-21 11:30:00'),
+(39, 38, 7, 'Poda de contención', 'Corte de guías para evitar expansión descontrolada.', '2026-02-23 15:45:00'),
+(40, 39, 2, 'Colocación de malla antipájaro', 'Protección preventiva tras ver picos en frutos.', '2026-02-10 09:10:00'),
+(41, 40, 7, 'Poda de chupones', 'Eliminación de brotes axilares para fuerza del tallo.', '2026-02-16 10:30:00'),
+(42, 41, 1, 'Prueba de sistema de riego', 'Ajuste de microaspersores en azotea.', '2026-02-19 08:15:00'),
+(43, 22, 2, 'Ataque de minadores', 'Galerías blancas detectadas en hojas de zanahoria.', '2026-02-22 12:00:00'),
+(44, 24, 2, 'Detección de Mildiu', 'Manchas amarillentas en hojas basales.', '2026-02-21 16:40:00'),
+(45, 26, 3, 'Aplicación de Jabón Potásico', 'Tratamiento foliar contra plaga menor.', '2026-02-22 18:15:00'),
+(46, 33, 3, 'Abonado con ceniza de madera', 'Aporte de potasio extra para fructificación.', '2026-02-20 17:30:00'),
+(47, 37, 6, 'Cosecha de calabacín pequeño', 'Recolección del primer calabacín tierno.', '2026-02-25 09:45:00'),
+(48, 40, 5, 'Cuaje de frutos', 'Formación de primeros tomates saladette.', '2026-02-24 10:15:00'),
+(49, 28, 7, 'Abonado foliar', 'Riego por aspersión con biofertilizante.', '2026-02-23 07:30:00'),
+(50, 35, 7, 'Aparición de primeras hojas verdaderas', 'Avance adecuado tras la germinación.', '2026-02-25 11:00:00');
+
+
+-- =========================================================
+-- 20 REGISTROS EN EVENTOS_FERTILIZACION
+-- =========================================================
+INSERT INTO eventos_fertilizacion (id, evento_id, fertilizante_id, cantidad, unidad, notas) VALUES
+(1, 2, 1, 200.00, 'gramos', 'Humus esparcido suavemente'),
+(2, 8, 4, 500.00, 'ml', 'Té de plátano diluido 1:1'),
+(3, 12, 5, 10.00, 'ml/L', 'Aplicación foliar al amanecer'),
+(4, 15, 9, 150.00, 'gramos', 'Incorporado a 5cm del tallo'),
+(5, 17, 3, 20.00, 'gramos', 'Mezclado en contenedor de agua'),
+(6, 1, 8, 100.00, 'ml', 'Lixiviado diluido en el agua de riego'),
+(7, 3, 7, 5.00, 'gramos', 'Sal de Epsom para fuerza en hojas'),
+(8, 4, 6, 50.00, 'gramos', 'Harina de huesos para fructificación'),
+(9, 5, 1, 100.00, 'gramos', 'Capa ligera de humus'),
+(10, 6, 2, 300.00, 'gramos', 'Compost maduro mezclado'),
+(11, 7, 8, 50.00, 'ml', 'Nutrición foliar de rescate'),
+(12, 9, 2, 250.00, 'gramos', 'Mezclado en sustrato'),
+(13, 10, 1, 150.00, 'gramos', 'Post-cosecha para recuperación'),
+(14, 11, 4, 600.00, 'ml', 'Riego de refuerzo en frutos'),
+(15, 13, 1, 120.00, 'gramos', 'Mantenimiento de nitrógeno'),
+(16, 14, 10, 5.00, 'gramos', 'Hierro para hojas amarillas'),
+(17, 16, 6, 30.00, 'gramos', 'Fósforo para raíces de romero'),
+(18, 18, 5, 15.00, 'ml/L', 'Estimulante floración'),
+(19, 19, 2, 200.00, 'gramos', 'Abono tras el aclareo'),
+(20, 20, 7, 10.00, 'gramos', 'Refuerzo nutricional antiestrés');
+
+
+-- =========================================================
+-- 20 REGISTROS EN EVENTOS_PLAGA
+-- (Plagas ID: 1:Pulgón, 2:Mosca blanca, 3:Cochinilla, 4:Trips, 5:Araña roja, 6:Orugas, 7:Minador, 8:Caracoles)
+-- =========================================================
+INSERT INTO eventos_plaga (id, evento_id, plaga_id, tratamiento_aplicado, tratamiento, cantidad, unidad, notas) VALUES
+(1, 3, 1, TRUE, 'Jabón Potásico y Aceite de Neem', 10.00, 'ml/L', 'Rociado completo al atardecer'),
+(2, 7, 2, TRUE, 'Trampa cromática amarilla y Neem', 5.00, 'ml/L', 'Se colocó trampa adhesiva'),
+(3, 14, 6, TRUE, 'Bacillus thuringiensis', 2.00, 'gramos/L', 'Insecticida biológico para orugas'),
+(4, 20, 5, TRUE, 'Acaricida orgánico de Ajo/Guindilla', 15.00, 'ml/L', 'Aplicación en envés de la hoja'),
+(5, 1, 1, FALSE, 'Ninguno', 0.00, 'N/A', 'Inspección preventiva limpia'),
+(6, 2, 3, TRUE, 'Alcohol de quemar en algodón', 1.00, 'aplicación', 'Remoción manual de cochinilla'),
+(7, 4, 4, TRUE, 'Tierra de Diatomeas', 15.00, 'gramos', 'Espolvoreado sobre hojas'),
+(8, 5, 7, FALSE, 'Retirada manual de hojas', 0.00, 'N/A', 'Se arrancaron 2 hojas infectadas'),
+(9, 6, 8, TRUE, 'Cebadura de Cáscara de Huevo', 50.00, 'gramos', 'Barrera alrededor del tallo'),
+(10, 8, 1, TRUE, 'Jabón Potásico', 10.00, 'ml/L', 'Segunda aplicación de refuerzo'),
+(11, 9, 2, FALSE, 'Trampas amarillas', 1.00, 'pieza', 'Solo monitoreo de población'),
+(12, 10, 5, TRUE, 'Aumento de humedad por aspersión', 0.00, 'N/A', 'La araña roja odia la humedad'),
+(13, 11, 4, TRUE, 'Aceite de Neem', 5.00, 'ml/L', 'Fumigación de mantenimiento'),
+(14, 12, 3, TRUE, 'Jabón Potásico', 12.00, 'ml/L', 'Limpieza de melaza'),
+(15, 13, 6, TRUE, 'Recolección manual', 0.00, 'N/A', 'Se retiraron 4 orugas a mano'),
+(16, 15, 7, TRUE, 'Extracto de Ortiga', 20.00, 'ml/L', 'Repelente foliar'),
+(17, 16, 8, TRUE, 'Trampa de Cerveza', 100.00, 'ml', 'Trampa en base de maceta'),
+(18, 17, 1, TRUE, 'Infusión de Ajo', 250.00, 'ml', 'Remedio casero en spray'),
+(19, 18, 2, TRUE, 'Tierra de Diatomeas', 20.00, 'gramos', 'Aplicación foliar seca'),
+(20, 19, 5, TRUE, 'Sulfato de Cobre diluido', 5.00, 'ml/L', 'Tratamiento preventivo');
+
+
+-- =========================================================
+--  20 REGISTROS EN COSECHAS
+-- =========================================================
+INSERT INTO cosechas (id, cultivo_id, evento_id, fecha, cantidad, unidad, notas) VALUES
+(1, 1, 4, '2026-02-18', 0.35, 'Kg', 'Primeros 3 jitomates rojos maduros'),
+(2, 5, 10, '2026-02-24', 150.00, 'gramos', 'Cosecha de hojas exteriores para ensalada'),
+(3, 6, 11, '2026-02-25', 0.45, 'Kg', 'Frutos bien formados y dulces'),
+(4, 9, 13, '2026-02-21', 200.00, 'gramos', 'Hojas de espinaca baby frescas'),
+(5, 2, 6, '2026-02-22', 40.00, 'gramos', 'Hojas verdes cosechadas para pesto'),
+(6, 3, NULL, '2026-02-20', 80.00, 'gramos', 'Chiles serranos verdes cosechados'),
+(7, 7, NULL, '2026-02-23', 120.00, 'gramos', 'Primeras fresas maduras de temporada'),
+(8, 10, NULL, '2026-02-15', 60.00, 'gramos', 'Ramas de menta para infusión'),
+(9, 11, NULL, '2026-02-24', 1.20, 'Kg', 'Calabacita tierna de tamaño mediano'),
+(10, 13, NULL, '2026-02-22', 50.00, 'gramos', 'Chiles tempranos'),
+(11, 14, NULL, '2026-02-25', 180.00, 'gramos', 'Lechuga completa de cultivo NFT'),
+(12, 15, NULL, '2026-02-20', 90.00, 'gramos', 'Fresas pequeñas silvestre'),
+(13, 16, NULL, '2026-02-21', 0.50, 'Kg', 'Jitomates madurados en planta'),
+(14, 17, NULL, '2026-02-19', 30.00, 'gramos', 'Corte de hojas frescas'),
+(15, 18, NULL, '2026-02-24', 250.00, 'gramos', 'Zanahorias pequeñas del aclareo'),
+(16, 19, NULL, '2026-02-23', 0.85, 'Kg', 'Flor de calabaza y fruto tierno'),
+(17, 21, NULL, '2026-02-22', 110.00, 'gramos', 'Segunda tanda de espinaca'),
+(18, 4, NULL, '2026-02-20', 300.00, 'gramos', 'Zanahorias medianas extraídas'),
+(19, 8, NULL, '2026-02-24', 25.00, 'gramos', 'Primeras hojitas aromáticas'),
+(20, 12, NULL, '2026-02-18', 45.00, 'gramos', 'Ramas de romero para secado');
+
+
+-- =========================================================
+--  21 REGISTROS DE FOTOS EN CULTIVOS
+-- =========================================================
+INSERT INTO fotos_cultivo (cultivo_id, imagen, descripcion, fecha) VALUES
+(1, '/uploads/cultivos/c1_foto1_brote.jpg', 'Primeros cotiledones emergiendo del sustrato.', '2026-01-16 10:00:00'),
+(1, '/uploads/cultivos/c1_foto2_flores.jpg', 'Aparición del primer racimo de flores amarillas.', '2026-02-05 16:30:00'),
+(1, '/uploads/cultivos/c1_foto3_fruto.jpg', 'Jitomates verdes ganando buen tamaño.', '2026-02-18 11:15:00'),
+(2, '/uploads/cultivos/c2_foto1_hojas.jpg', 'Vista superior de las hojas sanas y aromáticas en la ventana.', '2026-02-12 09:20:00'),
+(2, '/uploads/cultivos/c2_foto2_poda.jpg', 'Detalle del punto de corte tras el despunte.', '2026-02-22 16:45:00'),
+(3, '/uploads/cultivos/c3_foto1_plaga.jpg', 'Acercamiento a las hojas con presencia de mosquita blanca.', '2026-02-12 14:30:00'),
+(4, '/uploads/cultivos/c4_foto1_follaje.jpg', 'Follaje verde tupido en la cama elevada.', '2026-02-20 08:45:00'),
+(5, '/uploads/cultivos/c5_foto1_hilera.jpg', 'Vista general de las hileras de lechuga en el jardín.', '2026-02-21 17:10:00'),
+(6, '/uploads/cultivos/c6_foto1_cosecha.jpg', 'Canasta con la primera recolección de jitomates cherry.', '2026-02-25 10:45:00'),
+(7, '/uploads/cultivos/c7_foto1_maceta.jpg', 'Maceta suspendida con los estolones y flores.', '2026-02-15 12:00:00'),
+(9, '/uploads/cultivos/c9_foto1_hojas.jpg', 'Corte de hojas exteriores frescas de espinaca.', '2026-02-21 11:20:00'),
+(11, '/uploads/cultivos/c11_foto1_oruga.jpg', 'Evidencia de daños por oruga en la hoja principal.', '2026-02-14 17:00:00'),
+(14, '/uploads/cultivos/c14_foto1_raices.jpg', 'Raíces blancas y sanas dentro de la tubería NFT.', '2026-02-23 09:30:00'),
+(15, '/uploads/cultivos/c15_foto1_flores.jpg', 'Detalle de las pequeñas flores blancas visibles.', '2026-02-19 15:20:00'),
+(19, '/uploads/cultivos/c19_foto1_flormacho.jpg', 'Primera flor macho abierta por la mañana.', '2026-02-22 08:10:00'),
+(24, '/uploads/cultivos/c24_foto1_tutor.jpg', 'Estructura con estacas de bambú para soporte.', '2026-02-15 10:20:00'),
+(26, '/uploads/cultivos/c26_foto1_frutitos.jpg', 'Primeros habaneros verdes amarrando en el nodo.', '2026-02-18 13:00:00'),
+(29, '/uploads/cultivos/c29_foto1_maduras.jpg', 'Fresas rojas listas para cosechar en el balcón.', '2026-02-26 10:15:00'),
+(33, '/uploads/cultivos/c33_foto1_racimo.jpg', 'Racimo colgante con tonalidades oscuras.', '2026-02-20 17:40:00'),
+(37, '/uploads/cultivos/c37_foto1_polinizacion.jpg', 'Proceso de polinización manual con pincel.', '2026-02-21 11:45:00'),
+(37, '/uploads/cultivos/c37_foto2_cosecha.jpg', 'Calabacín tierno recién cortado de la mata.', '2026-02-25 10:00:00'),
+(39, '/uploads/cultivos/c39_foto1_malla.jpg', 'Instalación de la malla antipájaros sobre la estructura.', '2026-02-10 09:30:00'),
+(40, '/uploads/cultivos/c40_foto1_chupones.jpg', 'Detalle de chupones retirados del tallo principal.', '2026-02-16 10:45:00');

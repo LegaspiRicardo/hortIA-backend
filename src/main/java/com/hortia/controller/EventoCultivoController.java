@@ -50,4 +50,24 @@ public class EventoCultivoController {
         return ResponseEntity.ok(
                 eventoCultivoService.obtenerPorId(id));
     }
+
+    // Actualizar un evento
+    @PutMapping("/{id}")
+    public ResponseEntity<EventoCultivoResponse> actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody EventoCultivoRequest request) {
+
+        return ResponseEntity.ok(
+                eventoCultivoService.actualizar(id, request));
+    }
+
+    // Eliminar un evento
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+
+        eventoCultivoService.eliminar(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
 }

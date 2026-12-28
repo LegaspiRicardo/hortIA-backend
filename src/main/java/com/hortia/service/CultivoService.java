@@ -5,9 +5,11 @@ import com.hortia.dto.CultivoRequest;
 import com.hortia.dto.CultivoResponse;
 import com.hortia.entity.Cultivo;
 import com.hortia.entity.EstadoCultivo;
+import com.hortia.entity.FotoEvento;
 import com.hortia.entity.Planta;
 import com.hortia.entity.Usuario;
 import com.hortia.repository.CultivoRepository;
+import com.hortia.repository.FotoEventoRepository;
 import com.hortia.repository.PlantaRepository;
 import com.hortia.repository.UsuarioRepository;
 
@@ -26,15 +28,18 @@ public class CultivoService {
     private final CultivoRepository cultivoRepository;
     private final UsuarioRepository usuarioRepository;
     private final PlantaRepository plantaRepository;
+    private final FotoEventoRepository fotoEventoRepository;
 
     public CultivoService(
             CultivoRepository cultivoRepository,
             UsuarioRepository usuarioRepository,
-            PlantaRepository plantaRepository) {
+            PlantaRepository plantaRepository,
+            FotoEventoRepository fotoEventoRepository) {
 
         this.cultivoRepository = cultivoRepository;
         this.usuarioRepository = usuarioRepository;
         this.plantaRepository = plantaRepository;
+        this.fotoEventoRepository = fotoEventoRepository;
     }
 
     // Registrar un cultivo
@@ -168,6 +173,37 @@ public class CultivoService {
         cultivoRepository.save(cultivo);
     }
 
+    // Seleccionar fotografía principal
+    public CultivoResponse seleccionarFotoPrincipal(Long cultivoId, Long fotoId) {
+
+        Cultivo cultivo = buscarCultivoActivo(cultivoId);
+
+        FotoEvento foto = fotoEventoRepository
+                .findByIdAndEvento_Cultivo_Id(fotoId, cultivoId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "La fotografía no existe o no pertenece a este cultivo."
+                ));
+
+        cultivo.setFotoPrincipal(foto);
+
+        Cultivo cultivoActualizado = cultivoRepository.save(cultivo);
+
+        return convertirAResponse(cultivoActualizado);
+    }
+
+    // Quitar fotografía principal
+    public CultivoResponse quitarFotoPrincipal(Long cultivoId) {
+
+        Cultivo cultivo = buscarCultivoActivo(cultivoId);
+
+        cultivo.setFotoPrincipal(null);
+
+        Cultivo cultivoActualizado = cultivoRepository.save(cultivo);
+
+        return convertirAResponse(cultivoActualizado);
+    }
+
     // Buscar cultivo y comprobar que esté activo
     private Cultivo buscarCultivoActivo(Long id) {
 
@@ -205,6 +241,8 @@ public class CultivoService {
     // Convertir entidad a DTO de respuesta
     private CultivoResponse convertirAResponse(Cultivo cultivo) {
 
+        FotoEvento fotoPrincipal = cultivo.getFotoPrincipal();
+
         return new CultivoResponse(
                 cultivo.getId(),
                 cultivo.getUsuario().getId(),
@@ -219,7 +257,10 @@ public class CultivoService {
                 cultivo.getActivo(),
                 cultivo.getFechaCreacion(),
                 cultivo.getFechaActualizacion(),
-                cultivo.getFechaFinalizacion()
+                cultivo.getFechaFinalizacion(),
+                fotoPrincipal != null ? fotoPrincipal.getId() : null,
+                fotoPrincipal != null ? fotoPrincipal.getImagen() : null,
+                fotoPrincipal != null ? fotoPrincipal.getMiniatura() : null
         );
     }
 }

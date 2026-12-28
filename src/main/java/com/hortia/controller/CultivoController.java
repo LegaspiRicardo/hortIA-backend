@@ -64,6 +64,30 @@ public class CultivoController {
         );
     }
 
+
+    // Seleccionar o cambiar fotografía principal
+    @PutMapping("/{cultivoId}/foto-principal/{fotoId}")
+    public ResponseEntity<CultivoResponse> seleccionarFotoPrincipal(
+            @PathVariable Long cultivoId,
+            @PathVariable Long fotoId) {
+
+        return ResponseEntity.ok(
+                cultivoService.seleccionarFotoPrincipal(cultivoId, fotoId)
+        );
+    }
+
+    // Quitar fotografía principal
+    @DeleteMapping("/{cultivoId}/foto-principal")
+    public ResponseEntity<CultivoResponse> quitarFotoPrincipal(
+            @PathVariable Long cultivoId) {
+
+        return ResponseEntity.ok(
+                cultivoService.quitarFotoPrincipal(cultivoId)
+        );
+    }
+
+
+
     // Eliminar un cultivo (eliminación lógica)
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(

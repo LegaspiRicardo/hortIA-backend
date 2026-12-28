@@ -21,6 +21,9 @@ public class CultivoResponse {
     private LocalDateTime fechaCreacion;
     private LocalDateTime fechaActualizacion;
     private LocalDate fechaFinalizacion;
+    private Long fotoPrincipalId;
+    private String imagenPrincipal;
+    private String miniaturaPrincipal;
 
     public CultivoResponse(
             Long id,
@@ -36,7 +39,10 @@ public class CultivoResponse {
             Boolean activo,
             LocalDateTime fechaCreacion,
             LocalDateTime fechaActualizacion,
-            LocalDate fechaFinalizacion
+            LocalDate fechaFinalizacion,
+            Long fotoPrincipalId,
+            String imagenPrincipal,
+            String miniaturaPrincipal
     ) {
         this.id = id;
         this.usuarioId = usuarioId;
@@ -52,6 +58,9 @@ public class CultivoResponse {
         this.fechaCreacion = fechaCreacion;
         this.fechaActualizacion = fechaActualizacion;
         this.fechaFinalizacion = fechaFinalizacion;
+        this.fotoPrincipalId = fotoPrincipalId;
+        this.imagenPrincipal = imagenPrincipal;
+        this.miniaturaPrincipal = miniaturaPrincipal;
     }
 
     // Getters
@@ -110,5 +119,17 @@ public class CultivoResponse {
 
     public LocalDate getFechaFinalizacion() {
         return fechaFinalizacion;
+    }
+
+    public Long getFotoPrincipalId() {
+        return fotoPrincipalId;
+    }
+
+    public String getImagenPrincipal() {
+        return imagenPrincipal;
+    }
+
+    public String getMiniaturaPrincipal() {
+        return miniaturaPrincipal;
     }
 }

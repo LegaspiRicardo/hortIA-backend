@@ -52,6 +52,11 @@ public class Cultivo {
     @Column(name = "fecha_finalizacion")
     private LocalDate fechaFinalizacion;
 
+    // Fotografía principal del cultivo
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "foto_principal_id")
+    private FotoEvento fotoPrincipal;
+
     public Cultivo() {
     }
 
@@ -147,5 +152,13 @@ public class Cultivo {
 
     public void setFechaFinalizacion(LocalDate fechaFinalizacion) {
         this.fechaFinalizacion = fechaFinalizacion;
+    }
+
+    public FotoEvento getFotoPrincipal() {
+        return fotoPrincipal;
+    }
+
+    public void setFotoPrincipal(FotoEvento fotoPrincipal) {
+        this.fotoPrincipal = fotoPrincipal;
     }
 }

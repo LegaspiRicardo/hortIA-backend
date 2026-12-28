@@ -103,7 +103,6 @@ CREATE TABLE plantas_usuario (
 -- =========================================================
 -- CULTIVOS DEL USUARIO
 -- =========================================================
-
 CREATE TABLE cultivos (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     usuario_id BIGINT UNSIGNED NOT NULL,
@@ -126,6 +125,11 @@ CREATE TABLE cultivos (
     fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
     fecha_finalizacion DATE,
+    foto_principal_id BIGINT UNSIGNED NULL,
+
+    FOREIGN KEY (foto_principal_id)
+        REFERENCES fotos_evento(id)
+        ON DELETE SET NULL,
 
     FOREIGN KEY (usuario_id)
         REFERENCES usuarios(id)
@@ -215,7 +219,9 @@ CREATE TABLE eventos_cultivo (
 CREATE TABLE fotos_evento (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     evento_id BIGINT UNSIGNED NOT NULL,
-    imagen VARCHAR(255) NOT NULL,
+    imagen VARCHAR(1000) NOT NULL,
+    miniatura VARCHAR(500) NULL,
+    public_id VARCHAR(255) NULL,
     descripcion TEXT,
     fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (evento_id)

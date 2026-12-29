@@ -263,4 +263,10 @@ public class CultivoService {
                 fotoPrincipal != null ? fotoPrincipal.getMiniatura() : null
         );
     }
+
+
+
+
+
+
 }

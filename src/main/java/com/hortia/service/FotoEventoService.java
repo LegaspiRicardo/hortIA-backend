@@ -5,8 +5,10 @@ import com.cloudinary.Cloudinary;
 import com.cloudinary.Transformation;
 import com.cloudinary.utils.ObjectUtils;
 import com.hortia.dto.FotoEventoResponse;
+import com.hortia.entity.Cultivo;
 import com.hortia.entity.EventoCultivo;
 import com.hortia.entity.FotoEvento;
+import com.hortia.repository.CultivoRepository;
 import com.hortia.repository.EventoCultivoRepository;
 import com.hortia.repository.FotoEventoRepository;
 
@@ -29,6 +31,7 @@ public class FotoEventoService {
     private final Cloudinary cloudinary;
     private final FotoEventoRepository fotoEventoRepository;
     private final EventoCultivoRepository eventoCultivoRepository;
+    private final CultivoRepository cultivoRepository;
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -36,11 +39,13 @@ public class FotoEventoService {
     public FotoEventoService(
             Cloudinary cloudinary,
             FotoEventoRepository fotoEventoRepository,
-            EventoCultivoRepository eventoCultivoRepository) {
+            EventoCultivoRepository eventoCultivoRepository,
+            CultivoRepository cultivoRepository) {
 
         this.cloudinary = cloudinary;
         this.fotoEventoRepository = fotoEventoRepository;
         this.eventoCultivoRepository = eventoCultivoRepository;
+        this.cultivoRepository = cultivoRepository;
     }
 
     // =====================================================
@@ -87,7 +92,7 @@ public class FotoEventoService {
 
         String publicId = resultado.get("public_id").toString();
 
-        // URL optimizada: máximo 2000 x 2000
+        // URL optimizada
 
         String imagen = cloudinary.url()
                 .secure(true)
@@ -101,7 +106,7 @@ public class FotoEventoService {
                 )
                 .generate(publicId);
 
-        // URL de miniatura: 300 x 300
+        // URL de miniatura
 
         String miniatura = cloudinary.url()
                 .secure(true)
@@ -127,8 +132,6 @@ public class FotoEventoService {
         foto.setDescripcion(descripcion);
 
         FotoEvento guardada = fotoEventoRepository.saveAndFlush(foto);
-
-        // Recuperar la fecha generada por MySQL
 
         entityManager.refresh(guardada);
 
@@ -157,17 +160,33 @@ public class FotoEventoService {
     }
 
     // =====================================================
-    // ELIMINAR FOTOGRAFÍA
+    // ELIMINAR FOTOGRAFÍA Y EVENTO ASOCIADO
     // =====================================================
 
     @Transactional
     public void eliminarFoto(Long fotoId) throws IOException {
+
+        // Buscar fotografía
 
         FotoEvento foto = fotoEventoRepository.findById(fotoId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "La fotografía no existe."
                 ));
+
+        // Obtener evento y cultivo relacionados
+
+        EventoCultivo evento = foto.getEvento();
+        Cultivo cultivo = evento.getCultivo();
+
+        // Si es la fotografía principal, quitar la referencia
+
+        if (cultivo.getFotoPrincipal() != null &&
+                cultivo.getFotoPrincipal().getId().equals(fotoId)) {
+
+            cultivo.setFotoPrincipal(null);
+            cultivoRepository.saveAndFlush(cultivo);
+        }
 
         // Eliminar imagen de Cloudinary
 
@@ -185,9 +204,16 @@ public class FotoEventoService {
             );
         }
 
-        // Eliminar registro de MySQL
+        // Eliminar registro de fotografía
 
         fotoEventoRepository.delete(foto);
+        fotoEventoRepository.flush();
+
+        // Eliminar evento fotográfico asociado
+
+        eventoCultivoRepository.delete(evento);
+        eventoCultivoRepository.flush();
+
     }
 
     // =====================================================
